@@ -1,0 +1,8 @@
+{
+  "name": "mlx-bar-contract-tests",
+  "private": true,
+  "description": "Front-door contract tests through AnythingLLM's own OpenAI client (plan §12, O4). Test-only.",
+  "dependencies": {
+    "openai": "4.95.1"
+  }
+}

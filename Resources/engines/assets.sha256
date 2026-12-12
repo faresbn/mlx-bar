@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Checksums of what mlx-bar.app carries in Contents/Resources/engines/.
+# Written by Scripts/fetch-engine-assets.sh --record; checked by it and by
+# Scripts/build.sh. The files themselves are in assets.nosync/ (gitignored).
+4cd60b63cf3221572ccb0e171cfc3404cede505ce8f701b6520439476bc1d240  uv
+d722101a030f19162e98bec2a6afc53fa72c8a841578d3cefaed619654fe33a3  omlx-0.7.3/mlx_audio-0.6.3-py3-none-any.whl
+c45a9f93f83bda4acd9e107c30af2185f341b0bd9afbf9e0a23812b643940eb8  omlx-0.7.3/mlx_embeddings-0.1.0-py2.py3-none-any.whl
+eb59b5a8964012d46461e06a05146ccb68ed45a46e341754e6e1323f005ffd9e  omlx-0.7.3/mlx_lm-0.32.3.dev8+g0d4d3d04f-py3-none-any.whl
+8f93f54eab4f08f86ef8ffbb64d2fdc071d3f57833f8fb549d508ba1b2c1caf2  omlx-0.7.3/mlx_vlm-0.7.11-py3-none-any.whl
+9b09aa8f5f446ec2feba6c11f3ba16892580f4ac083b0e640867136d7e38a67d  omlx-0.7.3/omlx-0.7.3-cp313-cp313-macosx_15_0_universal2.whl

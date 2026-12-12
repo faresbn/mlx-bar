@@ -1,0 +1,137 @@
+mlx-bar
+Copyright 2026 mlx-bar contributors
+
+This product includes software developed as part of the oMLX project.
+
+  oMLX — https://github.com/jundot/omlx
+  Copyright 2025 oMLX contributors
+  Licensed under the Apache License, Version 2.0
+
+The full text of the Apache License, Version 2.0 is in the LICENSE file at
+the root of this repository.
+
+--------------------------------------------------------------------------
+Files derived from oMLX
+--------------------------------------------------------------------------
+
+The files listed below are derived works of source files from oMLX's macOS
+app (`apps/omlx-mac`). Each carries a per-file provenance header naming its
+origin and summarising how it was changed, as required by Apache-2.0 §4(b).
+
+  Sources/MLXBar/Server/PortConflictResolver.swift
+      from apps/omlx-mac/Sources/Server/PortConflictResolver.swift
+      Changed: identity probe re-pointed at mlx-lm's `/health` and renamed
+      `isOMLXOnPortSync` to `isOptiqOnPortSync`; URLs built optionally rather
+      than force-unwrapped; `PortConflict` extended to carry the owning
+      process's command line so a destructive action can name its target.
+
+  Sources/MLXBar/Server/SignalHandlers.swift
+      from apps/omlx-mac/Sources/Server/SignalHandlers.swift
+      Changed: the handlers stop every process mlx-bar supervises, hard
+      after 5 seconds, before the app exits.
+
+  Sources/MLXBar/Menubar/MenubarController.swift
+      from apps/omlx-mac/Sources/Menubar/MenubarController.swift
+      Changed: model actions go to mlx-bar's serving core (load and unload
+      through its memory gate) instead of oMLX's `/admin/api` endpoints;
+      the menu shows the front door's address, each resident model with its
+      memory and context cap, the last error and Copy Diagnostics; stats,
+      metric-glyph, visibility-watcher and update-check items removed;
+      localisation catalog lookups replaced with plain strings.
+
+OptiQ Bar's ServerProcess.swift, derived from oMLX's, is no longer
+included: mlx-bar's supervising helper and serving core replace it.
+oMLX's theme and screens, which OptiQ Bar carried, are no longer included:
+mlx-bar's interface is plain native SwiftUI.
+
+--------------------------------------------------------------------------
+Not carried over
+--------------------------------------------------------------------------
+
+The oMLX name, logo, application icon, menu bar glyph assets, and the
+`app.omlx.*` bundle identifiers are trademarks and branding of the oMLX
+project. Apache-2.0 §6 grants no trademark rights, so none of them are used
+here. mlx-bar ships its own identity and uses SF Symbols.
+
+--------------------------------------------------------------------------
+Libraries
+--------------------------------------------------------------------------
+
+  Hummingbird — https://github.com/hummingbird-project/hummingbird
+  Copyright 2024 The Hummingbird Project (from its NOTICE.txt)
+  Licensed under the Apache License, Version 2.0
+  Used, unmodified, as a Swift package dependency (exactly 2.28.1) for the
+  front door's HTTP server. Its own dependencies (SwiftNIO and others from
+  Apple and the Swift Server Workgroup, Apache-2.0) are listed with their
+  pinned versions in Package.resolved.
+
+  apfel — https://github.com/Arthur-Ficial/apfel
+  Copyright (c) 2026 Arthur Ficial / Franz Enzenhofer — fullstackoptimization.com
+  Licensed under the MIT licence (below).
+  Its ApfelCore and ApfelEngine libraries are used, unmodified, as a Swift
+  package dependency (exactly 1.17.1) for the bridge to Apple's on-device
+  model. apfel's package also declares Lesbar (MIT, Arthur Ficial), which
+  mlx-bar doesn't use; it's pinned in Package.resolved. Two files carry code
+  adapted from apfel, each with a header naming its origin and what changed:
+    Sources/MLXBarCore/Apple/AppleMessages.swift
+        from Sources/Engine/ContextManager.swift (OpenAI messages to a
+        transcript) and Sources/Engine/VisionSupport.swift (image decoding)
+    Sources/MLXBarCore/Apple/AppleBridge.swift
+        from Sources/Engine/OnDeviceEngine.swift (streamed snapshots to
+        deltas)
+
+    MIT License
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be included
+    in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------
+Engines
+--------------------------------------------------------------------------
+
+mlx-bar installs mlx-optiq and oMLX for the user. mlx-optiq and every
+other Python package come from PyPI at install time, by exact version and
+hash (Resources/engines/*.lock.txt). None of them is modified.
+
+The app carries these files in Contents/Resources/engines/, unmodified,
+so that installing needs no git and rolling back never depends on something
+that's no longer published (checksums in Resources/engines/assets.sha256):
+
+  uv 0.13.0 — https://github.com/astral-sh/uv
+  Copyright Astral Software Inc.
+  Licensed under the Apache License, Version 2.0, or the MIT licence, at
+  your option. The release binary, re-signed with the app's signature.
+
+  oMLX 0.7.3 — https://github.com/jundot/omlx
+  Copyright 2025 oMLX contributors
+  Licensed under the Apache License, Version 2.0. The release wheel
+  omlx-0.7.3-cp313-cp313-macosx_15_0_universal2.whl, unmodified.
+
+  oMLX's git-only dependencies, each built unmodified into a wheel from the
+  commit oMLX 0.7.3 pins. Each wheel carries its own licence file.
+    mlx-lm 0.32.3.dev8 — https://github.com/ml-explore/mlx-lm
+      commit 0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d; MIT licence
+    mlx-vlm 0.7.11 — https://github.com/Blaizzy/mlx-vlm
+      commit 138d7617d39653b39a5cbc379b1b5907a4481d67; MIT licence
+    mlx-audio 0.6.3 — https://github.com/Blaizzy/mlx-audio
+      commit 8c244a1faff44cfa69e3151c195f52a4c1c90be5; MIT licence
+    mlx-embeddings 0.1.0 — https://github.com/Blaizzy/mlx-embeddings
+      commit 32981fa4e8064ed664b52071789dd18271fe4206; GNU General Public
+      License v3. Carried as a separate, unmodified package that oMLX
+      loads; its source is at that commit.

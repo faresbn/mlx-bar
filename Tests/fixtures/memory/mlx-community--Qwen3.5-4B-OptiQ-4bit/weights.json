@@ -1,0 +1,7 @@
+{
+ "weights": {
+  "model.safetensors": 3269669552,
+  "optiq_vision.safetensors": 667061501
+ },
+ "total": 3936731053
+}
